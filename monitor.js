@@ -59,9 +59,11 @@ function showCpuChart(usage) {
     ylabel: '',
     bars: usage.length
   });
-  usage.forEach((core, idx) => {
-    chart.addBar(core.percent, coreColors[idx % coreColors.length](core.percent.toFixed(1) + '%'));
+
+  usage.forEach((core) => {
+    chart.addBar(core.percent);
   });
+
   chart.draw();
 }
 
